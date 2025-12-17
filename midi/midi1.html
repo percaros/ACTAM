@@ -2,7 +2,7 @@
 <html>
   <body>
     <h1>Lezione Web MIDI + Web Audio</h1>
-    <button id="start">Clicca per attivare Audio</button>
+    <button id="start">Click to Start Audio</button>
     <div id="log" style="font-family: monospace; white-space: pre"></div>
 
     <script>
@@ -12,22 +12,22 @@
       let audioCtx;
 
       document.getElementById("start").addEventListener("click", async () => {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        print("Audio Context attivo!");
+        // audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        // print("Audio Context activated!");
         setupMIDI();
       });
 
       async function setupMIDI() {
         if (!navigator.requestMIDIAccess) {
-          print("Il tuo browser non supporta MIDI!");
+          print("Your browser does not support MIDI!");
           return;
         }
         const access = await navigator.requestMIDIAccess();
-        // Ascoltiamo su tutti gli input
+        // Listen on all inputs
         for (let input of access.inputs.values()) {
-          input.onmidimessage = handleMIDIMessage;
+          input.onmidimessage = handleMIDIMessage; // call handleMIDIMessage on incoming MIDI messages
 
-          print("MIDI pronto. Premi un tasto.");
+          print("MIDI ready. Play something!");
         }
 
         function handleMIDIMessage(msg) {

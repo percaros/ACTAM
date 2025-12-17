@@ -239,13 +239,15 @@
         const pressedKeys = new Set(); 
 
         // --- 1. MIDI SETUP ---
-        if (navigator.requestMIDIAccess) {
-            navigator.requestMIDIAccess().then(onMIDISuccess, onMIDIFailure);
+        // navigator is a global variable exposed by browsers
+        if (navigator.requestMIDIAccess) { // navigator.requestMIDIAccess() returns a Promise
+            navigator.requestMIDIAccess().then(onMIDISuccess, onMIDIFailure); // if the Promise resolves, call onMIDISuccess
         } else {
+            // add option "not supported" in the selector
             select.innerHTML = '<option>Web MIDI not supported!</option>';
         }
 
-        function onMIDISuccess(access) {
+        function onMIDISuccess(access) { // access is a MIDIAccess object, the result of the Promise
             const outputs = access.outputs;
             updateOutputs(outputs);
 
@@ -279,18 +281,19 @@
         function sendNoteOn(note) {
             highlightKey(note, true);
             if (!midiOutput) return;
-            midiOutput.send([0x90, note, 127]); // 144 = Note On
+            // status byte, note number, velocity (0-127)
+            midiOutput.send([0x90, note, 127]); // 0x90=144 = Note On
         }
 
         function sendNoteOff(note) {
             highlightKey(note, false);
             if (!midiOutput) return;
-            midiOutput.send([0x80, note, 0]); // 128 = Note Off
+            midiOutput.send([0x80, note, 0]); // 0x80=128 = Note Off
         }
 
         function sendCC(ccNumber, value) {
             if (!midiOutput) return;
-            midiOutput.send([0xB0, ccNumber, value]); // 176 = CC
+            midiOutput.send([0xB0, ccNumber, value]); // 0xB0=176 = CC
         }
 
         // --- 3. INPUT HANDLING ---

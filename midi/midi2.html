@@ -24,14 +24,13 @@
           return;
         }
         const access = await navigator.requestMIDIAccess();
-        // Ascoltiamo su tutti gli input
+        // Listen on all inputs
         for (let input of access.inputs.values()) {
           input.onmidimessage = handleMIDIMessage;
 
-          print("MIDI pronto. Premi un tasto.");
+          print("MIDI ready. Play something!");
         }
 
-        // --- IL CODICE DELLA LEZIONE ANDRÀ QUI SOTTO ---
         const activeOscillators = {}; // Registro per spegnere le note giuste
 
         function handleMIDIMessage(msg) {
